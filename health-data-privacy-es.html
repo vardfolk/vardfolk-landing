@@ -268,6 +268,31 @@
     .doc-table { font-size: 0.85rem; }
     .doc-table th, .doc-table td { padding: 0.55rem 0.6rem; }
   }
+  /* day-next-legal-narrow: large text on a narrow phone. The page was wider than a 320px screen, and the button lay over the language
+     links. Phones only, layout only: at the usual text size the pages look as before.
+     - The margins stay as they are while the text grows; an address or a link breaks instead of pushing the page wider.
+     - The header's button goes under the logo when they don't fit side by side; the header grows with it, and so does the space over the
+       text. Where the browser's own text size is that large, the header scrolls away with the page.
+     - The table's cells stand side by side while both fit; else the second goes under the first, in every row at once. The Privacy
+       pages' script keeps it a table for a screen reader. */
+  @media (max-width: 768px) {
+    nav { height: auto; min-height: 64px; flex-wrap: wrap; padding: 0 min(1.25rem, 20px) max(0px, 1rem - 16px); }
+    .nav-links { flex: 1 1 6.5rem; justify-content: flex-end; }
+    .doc-wrap { padding: calc(110px + 8 * max(0px, 1rem - 16px)) min(1.25rem, 20px) 60px; overflow-wrap: anywhere; }
+    .doc-wrap h1 { font-size: min(2rem, 16vw); }
+    .doc-wrap h2 { font-size: min(1.4rem, 9.5vw); }
+    .doc-intro { padding: min(1.5rem, 24px) min(1.75rem, 28px); }
+    .doc-wrap ul, .doc-wrap ol { margin-left: min(1.25rem, 24px); }
+    .doc-table, .doc-table thead, .doc-table tbody { display: block; }
+    .doc-table tr { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--linen-deeper); }
+    .doc-table th, .doc-table td { flex: 1 1 5.95rem; min-width: 0; border-bottom: none; }
+    .doc-table th + th, .doc-table td + td { flex: 999 1 9.5rem; }
+    .doc-table td:first-child { white-space: normal; }
+  }
+  @media (max-width: 17rem) {
+    nav { position: static; padding-top: 0.5rem; padding-bottom: 0.75rem; }
+    .doc-wrap { padding-top: 1.5rem; }
+  }
 </style>
 </head>
 <body>
