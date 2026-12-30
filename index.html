@@ -1503,6 +1503,8 @@
        over the text; where the browser's own text size is that large, the header scrolls away with the page.
      - max(8rem, 40%): two cards in a row at most, one when a card would be narrower than 8 times the text size.
      - 64px - 2rem is the 2rem margin of today at the usual text size, and gets narrower as the text grows, so the words keep their room.
+     - 10vw, 6.25vw and 7vw are the same spaces at 320px. Safari's own text size makes the page narrower and leaves the text size as it is
+       (at 200% a 402px iPhone is 201px wide), so there the space follows the width. A price is never split.
      - Two rules need !important, because the element has a style of its own: the notes' halves (kept whole; now a half breaks when it is
        wider than the screen) and the second card grid. */
   @media (max-width: 768px) {
@@ -1513,14 +1515,16 @@
     .hero-note span, .pricing-note span { display: inline-block; max-width: 100%; margin-right: -0.7px; white-space: normal !important; }
     .shards { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 40%)), 1fr)); }
     .bento-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.25rem, 40%)), 1fr)) !important; }
-    .features, .how, .pricing, footer { padding-left: max(12px, 64px - 2rem); padding-right: max(12px, 64px - 2rem); }
-    .pricing-card { padding-left: max(12px, 64px - 2rem); padding-right: max(12px, 64px - 2rem); }
+    .features, .how, .pricing, footer { padding-left: min(max(12px, 64px - 2rem), 10vw); padding-right: min(max(12px, 64px - 2rem), 10vw); }
+    .pricing-card { padding-left: min(max(12px, 64px - 2rem), 10vw); padding-right: min(max(12px, 64px - 2rem), 10vw); }
+    .pricing-price { overflow-wrap: normal; }
+    .pricing-price span { white-space: nowrap; }
     h1, h2, .pricing-card, footer { overflow-wrap: break-word; }
     .hero h1 { font-size: min(2.5rem, 16vw); }
     .section-title, .final-cta h2 { font-size: min(1.75rem, 11vw); }
-    .pain-band, .isnt { padding-left: min(1.25rem, 20px); padding-right: min(1.25rem, 20px); }
+    .pain-band, .isnt { padding-left: min(1.25rem, 20px, 6.25vw); padding-right: min(1.25rem, 20px, 6.25vw); }
     .isnt-grid { grid-template-columns: minmax(0, 1fr); }
-    .isnt-card { padding-left: min(1.4rem, 22.4px); padding-right: min(1.4rem, 22.4px); }
+    .isnt-card { padding-left: min(1.4rem, 22.4px, 7vw); padding-right: min(1.4rem, 22.4px, 7vw); }
   }
   @media (max-width: 17rem) {
     nav { position: static; padding-top: 0.5rem; padding-bottom: 0.75rem; }
