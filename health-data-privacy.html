@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Consumer Health Data Privacy Policy — Vardfolk</title>
 <meta name="description" content="How Vardfolk handles consumer health data, and your rights under Washington, Nevada and Connecticut law.">
-<meta name="theme-color" content="#F5F0EB">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F0EB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181716" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://vardfolk.com/health-data-privacy">
 <link rel="alternate" hreflang="en" href="https://vardfolk.com/health-data-privacy">
@@ -17,6 +19,7 @@
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
+    color-scheme: light dark;
     --ochre: #C4956A;
     --ochre-light: rgba(196,149,106,0.12);
     --ochre-text: #8E6039; /* ochre for TEXT on linen: 4.8:1 (plain --ochre is 2.4:1) */
@@ -36,7 +39,7 @@
   }
 
   /* ── The canvas below the document's end ──────────────────────────────
-     Cream, because both ends of this page are cream — index.html carries the
+     The page's own colour (cream; charcoal in dark, Greg 2026-12-30), because both ends of this page are cream — index.html carries the
      same declaration for the same reason (42ae20d). It was UNSET here, which
      happened to render right: with no background on <html> the body's
      propagates to the canvas. Stating it removes the dependence on that.
@@ -292,6 +295,39 @@
   @media (max-width: 17rem) {
     nav { position: static; padding-top: 0.5rem; padding-bottom: 0.75rem; }
     .doc-wrap { padding-top: 1.5rem; }
+  }
+  /* ── DARK (Greg 2026-12-30) ───────────────────────────────────────────
+     The page follows the device; there is no switch. Until today it had one colour scheme, on purpose; Safari 27.3's Adaptive Dark Mode
+     then darkened it by itself and made the cream and the ochre brown. A page that declares both schemes is left alone.
+     The colours are the app's own (client/src/index.css, html.dark): a neutral charcoal, the ochre only as an accent.
+     Colours only, never a size or a margin: the two schemes have one layout. `screen`: paper stays light.
+     The same block stands in all eight text pages; index.html has its own. */
+  @media print { :root { color-scheme: light; } }
+  @media screen and (prefers-color-scheme: dark) {
+    :root {
+      --ochre-text: #E6C096;
+      --ochre-border: rgba(196,149,106,0.35);
+      --bark: #EFE7DE;          /* headings and names: light on dark now */
+      --linen: #181716;         /* the page */
+      --linen-deep: #222120;    /* a band, one step off the page */
+      --linen-deeper: #3A3836;  /* hairlines */
+      --text: #EFE7DE;
+      --text-secondary: #C9BFB4;
+      --text-muted: #B2A99F;
+      --card: #222120;
+      --card-rule: rgba(196,149,106,0.4);
+    }
+    /* The mark as the app's bar draws it: no disc behind the centre. */
+    .nav-logo svg circle:first-of-type, .footer-logo svg circle:first-of-type { fill: transparent; }
+    .nav-logo svg circle:last-of-type, .footer-logo svg circle:last-of-type { fill: #E8BC92; opacity: 0.6; }
+    /* The header's button is the app's own primary button in dark: its wash with an ochre edge. The wash is
+       mixed with the page (15% and 25% ochre), so no text shows through it; the edge is drawn inside, so nothing moves. */
+    .nav-links a.btn-nav { background: #322A23; box-shadow: inset 0 0 0 1px rgba(196,149,106,0.35); color: #E6C096 !important; }
+    .nav-links a.btn-nav:hover { background: #43372B; color: #E6C096 !important; }
+    :focus-visible { outline: 2px solid #C4956A; outline-offset: 2px; }
+    ::selection { background: #5A4A3B; color: #EFE7DE; }
+    nav { background: rgba(24,23,22,0.85); border-bottom-color: #3A3836; }
+    .doc-intro { box-shadow: 0 1px 4px rgba(0,0,0,0.35), 0 2px 12px rgba(0,0,0,0.25); }
   }
 </style>
 </head>

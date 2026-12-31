@@ -24,13 +24,18 @@
      Affects ANDROID CHROME's address bar only — iOS 26 Safari ignores this tag
      entirely (verified with a #FF0000 test deploy). This authored value is the
      no-JS fallback and the value at scroll 0; it must stay the colour of the TOP
-     of the page (--linen). Do not add a `media` attribute; see the script. -->
-<meta name="theme-color" content="#F5F0EB">
+     of the page (--linen), one tag for each scheme since the page has a dark design
+     (Greg 2026-12-30). `color-scheme` stands in the head so that the first frame, before
+     the styles, is dark already, and so that Safari's Adaptive Dark Mode leaves the page alone. -->
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F0EB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181716" media="(prefers-color-scheme: dark)">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
+    color-scheme: light dark;
     --ochre: #C4956A;
     --ochre-light: rgba(196,149,106,0.12);
     --ochre-text: #8E6039; /* ochre for TEXT on linen: 4.8:1 (plain --ochre is 2.4:1) — greg-approved 10/20 09:20 */
@@ -54,7 +59,7 @@
      `clip` from body to the viewport, so a body-only rule silently fails on
      iOS and the page scrolls sideways. */
   /* ── The canvas below the document's end ──────────────────────────────
-     The canvas is cream because both ends of the page are cream. */
+     The canvas is cream because both ends of the page are cream (in dark both are --linen's charcoal). */
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
@@ -1531,6 +1536,70 @@
     .hero { padding-top: 1.5rem; }
   }
 
+  /* ── DARK (Greg 2026-12-30) ───────────────────────────────────────────
+     The page follows the device; there is no switch. Until today it had one colour scheme, on purpose; Safari 27.3's Adaptive Dark Mode
+     then darkened it by itself and made the cream and the ochre brown. A page that declares both schemes is left alone.
+     The colours are the app's own (client/src/index.css, html.dark): a neutral charcoal, the ochre only as an accent.
+     Colours only, never a size or a margin: the two schemes have one layout. `screen`: paper stays light. */
+  @media print { :root { color-scheme: light; } }
+  @media screen and (prefers-color-scheme: dark) {
+    :root {
+      --ochre-text: #E6C096;
+      --ochre-border: rgba(196,149,106,0.35);
+      --bark: #EFE7DE;          /* headings and names: light on dark now */
+      --linen: #181716;         /* the page */
+      --linen-deep: #222120;    /* a band, one step off the page */
+      --linen-deeper: #3A3836;  /* hairlines */
+      --text: #EFE7DE;
+      --text-secondary: #C9BFB4;
+      --text-muted: #B2A99F;
+      --white: #222120;         /* a card. As the ink on an ochre button it is set below */
+      --card-shadow: 0 1px 4px rgba(0,0,0,0.35), 0 2px 12px rgba(0,0,0,0.25);
+      --card-shadow-hover: 0 10px 32px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.45);
+    }
+    /* The mark as the app's bar draws it: no disc behind the centre. */
+    .nav-logo svg circle:first-of-type, .footer-logo svg circle:first-of-type, .features-wrap > svg circle:first-of-type { fill: transparent; }
+    .nav-logo svg circle:last-of-type, .footer-logo svg circle:last-of-type, .features-wrap > svg circle:last-of-type { fill: #E8BC92; opacity: 0.6; }
+    /* The header's button is the app's own primary button in dark: its wash with an ochre edge. The wash is
+       mixed with the page (15% and 25% ochre), so no text shows through it; the edge is drawn inside, so nothing moves. */
+    .nav-links a.btn-nav { background: #322A23; box-shadow: inset 0 0 0 1px rgba(196,149,106,0.35); color: #E6C096 !important; }
+    .nav-links a.btn-nav:hover { background: #43372B; color: #E6C096 !important; }
+    :focus-visible { outline: 2px solid #C4956A; outline-offset: 2px; }
+    ::selection { background: #5A4A3B; color: #EFE7DE; }
+    /* background-color only, and a literal: the theme-color script reads it (the light rule's note). */
+    nav { background-color: rgba(24,23,22,0.60); }
+    /* What is pressed most is solid ochre with a dark label, the app's sheet button. */
+    .btn-primary, .btn-pricing-solid, .btn-final, .step-number, .pricing-badge { color: #1E1916; }
+    .btn-primary, .btn-pricing-solid, .btn-final, .step-number { box-shadow: 0 2px 12px rgba(0,0,0,0.35); }
+    .btn-primary:hover, .btn-pricing-solid:hover, .btn-final:hover { background: #D4A070; box-shadow: 0 6px 20px rgba(0,0,0,0.45); }
+    .btn-pricing-outline { background: transparent; }
+    /* The glow behind the hero's picture and the two large flowers: a trace, or they read as brown. */
+    .hero-visual::before { background: radial-gradient(circle, rgba(196,149,106,0.05) 0%, transparent 70%); }
+    .hero-visual::after { background: radial-gradient(circle, rgba(212,120,90,0.04) 0%, transparent 70%); }
+    .features-wrap > svg { opacity: 0.06 !important; }
+    .hero-stat-divider { background: #3A3836; }
+    /* Sections: the page, the bands one step up (their cards one more), the last call on the app's elevated tone. */
+    .pain-band { box-shadow: inset 0 1px 0 #3A3836, inset 0 -1px 0 #3A3836; }
+    .shard { background: #2A2927; }
+    .isnt-card { background: #222120; border-color: #3A3836; }
+    .pricing-card:first-child { border-top-color: #3A3836 !important; }
+    .pricing-card.featured { background: #222120; box-shadow: var(--card-shadow); }
+    .final-cta { background: #2A2927; }
+    .final-cta::before { background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.04) 0%, transparent 60%); }
+    .final-cta h2 { color: #EFE7DE; }
+    .final-cta p { color: #C9BFB4; }
+    .final-cta .final-note { color: #B2A99F; }
+    /* The picture of the app: drawn in CSS, so it shows the app's own dark Home. */
+    .mockup-pill, .mockup-tab.active { background: #353330; }
+    .mockup-badge { color: #E6C096; }
+    .mockup-badge[style] { color: #8FBF9F !important; }
+    .mockup-item-text[style*="opacity"] { opacity: 0.75 !important; }
+    .mockup-avatar:nth-child(1) { background: rgba(196,149,106,0.16) !important; color: #E6C096; }
+    .mockup-avatar:nth-child(2) { background: rgba(212,120,90,0.16) !important; color: #E8A088; }
+    .mockup-avatar:nth-child(3) { background: rgba(138,158,106,0.16) !important; color: #A9C295; }
+    .mockup-avatar:nth-child(4) { background: rgba(155,127,182,0.16) !important; color: #BCA7D1; }
+    .mockup-avatar:nth-child(5) { background: rgba(255,255,255,0.08) !important; color: #C9BFB4; }
+  }
 </style>
 </head>
 <body>
@@ -2063,15 +2132,17 @@
   // the bottom wins. Measured in .cc-reports/var-347-themecolor.md. Make
   // `atBottom` always false to flip the priority back to the top band.
   //
-  // No `media` variant on the tag, deliberately. The app carries two tags
-  // because the APP has a dark theme; this page renders identically under both
-  // colour schemes, so its chrome should match the PAGE, not the OS. A
-  // dark-scheme tag here would tint Android's bar dark over a cream page.
+  // Two tags, one for each colour scheme, since the page has a dark design
+  // (Greg 2026-12-30; before that it was light only, and had one). The script
+  // writes the tag of the scheme that is on. The colours are read from the page,
+  // so nothing here names one of them; the numbers above are light's.
   //
-  // The tag's authored value stays #F5F0EB, which is correct for the top of the
-  // page — so with JS off the page is exactly as it was, never worse.
+  // The tags' authored values are the top of the page in each scheme, so with
+  // JS off the bar is the colour of the page's top, never worse.
   (() => {
-    const meta = document.querySelector('meta[name="theme-color"]');
+    const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
+    const inForce = () => metas.find(m => !m.media || matchMedia(m.media).matches);
+    let meta = inForce();
     if (!meta) return;
 
     const TOP_PROBE = 24;     // px below the viewport top — inside the status band
@@ -2115,7 +2186,7 @@
         const c = parse(getComputedStyle(n).backgroundColor);
         if (c && c.a === 1) return c;
       }
-      return { r: 245, g: 240, b: 235, a: 1 };
+      return parse(getComputedStyle(document.documentElement).backgroundColor);
     };
 
     // The top-level blocks tile the document from 0 to its full height, so
@@ -2196,6 +2267,13 @@
     addEventListener('resize', remeasure, { passive: true });
     addEventListener('orientationchange', remeasure, { passive: true });
     addEventListener('load', remeasure);
+    // The device went from light to dark or back while the page is open: the other
+    // tag is in force, and every colour is read again. The bar's own fill eases
+    // over 0.3s (its transition), so it is read once more when that has ended.
+    const dark = matchMedia('(prefers-color-scheme: dark)');
+    const schemeChanged = () => { meta = inForce() || meta; applied = meta.getAttribute('content'); remeasure(); };
+    if (dark.addEventListener) dark.addEventListener('change', schemeChanged);
+    if (nav) nav.addEventListener('transitionend', e => { if (e.target === nav) remeasure(); });
     // rAF is paused while the tab is hidden, so a scroll that happened on the
     // way out leaves the tag one step stale; re-apply on the way back in.
     // `pageshow` covers the iOS back/forward cache, which restores a scroll
